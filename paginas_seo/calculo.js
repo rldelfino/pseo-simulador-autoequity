@@ -19,7 +19,7 @@
   var PERIODO_MESES = 6;
   var RENDA_REFERENCIA = 0.3;
   // Referências do Banco Central (médias de mercado, não oferta): taxa média de crédito com garantia real e das dívidas caras (% ao mês).
-  var REF = {"chequeAm": 7.5316195526967, "chequeMes": "set/2026", "garantiaRealAm": 2.14, "garantiaRealMes": "set/2026", "pessoalAm": 6.417547301774995, "pessoalMes": "set/2026", "rotativoAm": 15.294671960948625, "rotativoMes": "set/2026"};
+  var REF = {"chequeAm": 7.423046130825961, "chequeMes": "out/2026", "garantiaRealAm": 2.1, "garantiaRealMes": "out/2026", "pessoalAm": 6.535382641819254, "pessoalMes": "out/2026", "rotativoAm": 15.194583109308745, "rotativoMes": "out/2026"};
 
   function taxaMensal(baseAm) { return (baseAm === undefined ? TAXA_PARCEIRO_AM : baseAm) / 100; }
   function pmt(principal, i, n) { return i === 0 ? principal / n : principal * i / (1 - Math.pow(1 + i, -n)); }
