@@ -293,3 +293,9 @@ def test_umami_so_conta_no_endereco_real(site):
     assert "index.html" in paginas
     for n in paginas:
         assert 'data-domains="autoequity.datalabglobal.com"' in _ler(site, n), n
+
+
+def test_llms_txt_aponta_para_os_outros_simuladores(site):
+    txt = _ler(site, "llms.txt")
+    for url, _ in g.OUTROS_SIMULADORES:
+        assert "](" + url + ")" in txt, url
