@@ -28,7 +28,8 @@
     if (texto !== undefined) e.textContent = texto;
     return e;
   }
-  function mil(v) { return v >= 1000000 ? (v / 1000000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' milhões' : 'R$ ' + Math.round(v / 1000) + ' mil'; }
+  function mil(v) { if (v < 1000) return H.brl(v);
+    return v >= 1000000 ? (v / 1000000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' milhões' : 'R$ ' + Math.round(v / 1000) + ' mil'; }
 
   function lerNumero(texto) {
     var t = String(texto).replace(/[^\d.,]/g, '');
@@ -527,12 +528,14 @@
     if (foco !== 'taxadiv') $('campo-taxa-div').value = String(estado.taxaDiv).replace('.', ',');
     preencherRange($('range-veiculo'), estado.veiculo);
     var rr = $('range-receber');
-    rr.min = String(minReceber()); rr.max = String(Math.max(minReceber(), Math.floor(rmax / H.RECEBER_PASSO) * H.RECEBER_PASSO));
+    // O controle anda de R$ 1.000 em R$ 1.000 a partir de R$ 1.000 (valores redondos); o campo digitado continua aceitando qualquer valor.
+    var redondo = rmax >= H.RECEBER_PASSO;
+    rr.min = String(redondo ? H.RECEBER_PASSO : minReceber()); rr.max = String(redondo ? Math.floor(rmax / H.RECEBER_PASSO) * H.RECEBER_PASSO : minReceber());
     preencherRange(rr, rec());
     $('min-receber').textContent = mil(Number(rr.min));
     $('max-receber').textContent = mil(Number(rr.max));
     var aviso = $('msg-ajuste');
-    if (semMargem) { aviso.hidden = false; aviso.textContent = 'O saldo devedor já usa o limite do veículo: não sobra valor para receber.'; }
+    if (semMargem) { aviso.hidden = false; aviso.textContent = estado.saldo > 0 ? 'O saldo devedor já usa o limite do veículo: não sobra valor para receber.' : 'Informe um valor de veículo maior para simular.'; }
     else if (ajustou && foco !== 'receber' && estado.receber < minReceber()) { aviso.hidden = false; aviso.textContent = 'Ajustamos o valor para o mínimo de ' + H.brl(minReceber()) + '.'; }
     else if (ajustou && foco !== 'receber') { aviso.hidden = false; aviso.textContent = 'Ajustamos o valor para o limite de ' + H.brl(rmax) + (limiteTeto() ? ' (teto de ' + H.brl(H.CREDITO_MAX) + ' de crédito' + (estado.saldo > 0 ? ', menos o saldo' : '') + ').' : ' (' + Math.round(H.LTV_MAX * 100) + '% do veículo' + (estado.saldo > 0 ? ' menos o saldo' : '') + ').'); }
     else if (!ajustou) aviso.hidden = true;
@@ -584,7 +587,7 @@
   // Faixa com três números: quando quita, quanto cada R$ 1 de crédito custa de juros e a taxa ao ano.
   function desenharFaixa(r, i, meses, semMargem) {
     $('k-aa').textContent = H.pct((Math.pow(1 + i, 12) - 1) * 100);
-    $('k-nota').textContent = 'Taxa média divulgada pelo parceiro, conferida em 18/11/2026; médias do Banco Central de ' + H.ref.garantiaRealMes + '. Estimativa, não é oferta.';
+    $('k-nota').textContent = 'Taxa média divulgada pelo parceiro, conferida em 31/12/2026; médias do Banco Central de ' + H.ref.garantiaRealMes + '. Estimativa, não é oferta.';
     if (semMargem) { $('k-quita').textContent = '—'; $('k-quita-s').textContent = ''; $('k-juro1').textContent = '—'; return; }
     var d = new Date();
     d.setMonth(d.getMonth() + meses + 2);
@@ -612,7 +615,17 @@
       var v = lerNumero(e.target.value);
       if (v >= minimo) { estado[chave] = v; mexeu(); desenhar(foco); }
     });
+    var antes = estado[chave];
+    c.addEventListener('focus', function () { antes = estado[chave]; });
     c.addEventListener('blur', function (e) {
+      // Campo apagado ou zerado: volta o valor de antes e diz isso, em vez de simular R$ 1.
+      if ((chave === 'veiculo' || chave === 'receber') && lerNumero(e.target.value) < 1) {
+        estado[chave] = antes;
+        desenhar();
+        $('msg-ajuste').hidden = false;
+        $('msg-ajuste').textContent = 'Informe ' + (chave === 'veiculo' ? 'o valor do veículo' : 'quanto você quer receber') + '. Mantivemos o valor anterior.';
+        return;
+      }
       estado[chave] = lerNumero(e.target.value);
       if (chave === 'conforto' && e.target.value.trim() === '') estado.conforto = 0;
       mexeu();

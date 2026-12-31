@@ -432,7 +432,7 @@ def corpo_taxas(ctx):
         p("Há dois tipos de taxa por trás dos números: a <b>taxa divulgada pelo parceiro</b>, que estima a parcela, e as <b>médias do Banco Central</b>, que servem de comparação e do aviso \"e se a taxa for maior?\".")
         + h2("Taxa de referência do Auto Equity")
         + p("O parceiro de crédito mostra, no gráfico de taxas de veículo em garantia, uma <b>média de " + pct(calculo.TAXA_PARCEIRO_AM) + " ao mês</b>. É a taxa que usamos, sem somar IPCA: a parcela é fixa. "
-            "É uma média divulgada, não uma garantia: a sua taxa pode ser menor ou maior, conforme a análise de crédito, o valor, o prazo e o veículo. Conferido em 18/11/2026.")
+            "É uma média divulgada, não uma garantia: a sua taxa pode ser menor ou maior, conforme a análise de crédito, o valor, o prazo e o veículo. Conferido em 31/12/2026.")
         + h2("Médias do Banco Central")
         + tabela(["Série", "Mês", "Valor da série", "Em % ao mês", "Fonte"], ref,
                  "Taxas médias das novas operações de crédito livre de pessoas físicas. Dados do Banco Central do Brasil (SGS), sob licença ODbL.")

@@ -103,7 +103,7 @@ HOME_MAIN = """  <section class="hero">
         <div class="hint">Se o carro ainda está financiado, o novo crédito liquida esse saldo e o restante cai na sua conta.</div>
       </div>
       <div class="f">
-        <label for="campo-receber">Quanto você quer receber <span>valor líquido</span></label>
+        <label for="campo-receber">Quanto você quer receber <span>valor do crédito</span></label>
         <div class="inp"><span class="pre">R$</span><input id="campo-receber" type="text" inputmode="numeric" autocomplete="off" value="50.000" class="num"></div>
         <input id="range-receber" type="range" aria-label="Quanto você quer receber, controle deslizante" min="5000" max="80000" step="1000" value="50000">
         <div class="slabel"><span id="min-receber">R$ 5 mil</span><span id="max-receber">R$ 80 mil</span></div>
@@ -138,6 +138,7 @@ HOME_MAIN = """  <section class="hero">
           <div class="kicker" id="r-kicker">Parcela estimada</div>
           <div class="big num"><span id="r-parcela">@@D_PARCELA@@</span> <small>/mês</small></div>
           <div class="dim" id="r-sub">@@D_SUB@@</div>
+          <div class="dim" id="r-custos">Sem IOF, avaliação do veículo, registro nem seguros: a parcela da proposta tende a ser maior.</div>
           <hr class="sep">
           <div class="dim lab">Total estimado ao final</div>
           <div class="mid num" id="r-total">@@D_TOTAL@@</div>
@@ -185,7 +186,7 @@ HOME_MAIN = """  <section class="hero">
     <div class="kp"><span class="t">Cada R$ 1 de crédito custa</span><b class="num" id="k-juro1">—</b><small>de juros até o fim</small></div>
     <div class="kp"><span class="t">Taxa equivalente ao ano</span><b class="num" id="k-aa">—</b><small id="k-aa-s">para comparar com outras taxas</small></div>
   </div>
-  <p class="hint kpn" id="k-nota">Estimativa, não é oferta. Taxa média do parceiro conferida em 18/11/2026.</p>
+  <p class="hint kpn" id="k-nota">Estimativa, não é oferta. Taxa média do parceiro conferida em 31/12/2026.</p>
 
   <section class="blk" aria-labelledby="t-cmpmod">
     <h2 id="t-cmpmod">Comparação com outras modalidades</h2>
