@@ -37,7 +37,7 @@ LINK_PARCEIRO = "https://proposta.api.br/f/42114a73-cf8b-484e-a82b-902524ba2a81"
 MANIFESTO_PADRAO = os.path.join(AQUI, "dados", "datas_paginas.json")
 DATA_SENTINELA = datetime.date(2000, 1, 1)
 
-HOME_TITLE = "Auto Equity: simule a parcela com seu veículo em garantia"
+HOME_TITLE = "Empréstimo com garantia de veículo: simulador Auto Equity"
 HOME_DESC = ("Simule o Auto Equity (crédito com veículo em garantia): veja a parcela e o custo total estimados, até 80% do valor do veículo, parcela fixa. "
              "Grátis e sem cadastro.")
 
@@ -385,7 +385,7 @@ def _cartoes_html():
     for pg in conteudo.PAGINAS:
         if not pg.get("cartao"):
             continue
-        saida += ('<a class="card" href="/' + pg["slug"] + '"><h3>' + pg["cartao"] + "</h3>" + pg["desc"] + '<span class="go">Ler →</span></a>')
+        saida += ('<a class="card" href="/' + pg["slug"] + '"><h3>' + pg["cartao"] + "</h3>" + '<span class="go">Ler →</span></a>')
     return saida
 
 

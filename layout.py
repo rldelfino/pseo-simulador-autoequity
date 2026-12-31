@@ -76,8 +76,8 @@ LAYOUT = """<!doctype html>
 """
 
 HOME_MAIN = """  <section class="hero">
-    <h1>Quanto o seu veículo pode <em>liberar?</em></h1>
-    <p>Simule a parcela e o custo total do Auto Equity em segundos.</p>
+    <h1>Simulador de empréstimo com garantia de <em>veículo</em></h1>
+    <p>Use o veículo como garantia: veja a parcela e o custo total do empréstimo (Auto Equity).</p>
     <div class="fine">Grátis · sem cadastro · estimativa, não proposta</div>
   </section>
 
@@ -187,21 +187,25 @@ HOME_MAIN = """  <section class="hero">
   </div>
   <p class="hint kpn" id="k-nota">Estimativa, não é oferta. Taxa média do parceiro conferida em 18/11/2026.</p>
 
-  <section class="band fatos" aria-label="Condições divulgadas por um parceiro de crédito">
-    <div class="fatos-g">
-      <div><b class="num">@@FATO_TAXA@@</b><span>ao mês, taxa média divulgada</span></div>
-      <div><b class="num">@@FATO_LTV@@</b><span>do valor do veículo, no máximo</span></div>
-      <div><b class="num">Fixa</b><span>parcela, sem atualização pelo IPCA</span></div>
-      <div><b class="num">R$ 0</b><span>e sem cadastro para simular</span></div>
+  <section class="blk" aria-labelledby="t-cmpmod">
+    <h2 id="t-cmpmod">Comparação com outras modalidades</h2>
+    <p class="lead" id="cm-lead">@@D_CM_LEAD@@</p>
+    <div class="panel cmpx">
+      <div class="cmleg"><span><s class="cr"></s>O que você recebe</span><span><s class="jr2"></s>Juros pagos até o fim</span></div>
+      <div class="cmrows" id="cm-linhas"></div>
+      <div class="cmgap">
+        <div class="gv num" id="cm-gap-v">@@D_CM_GAPV@@</div>
+        <p id="cm-gap">@@D_CM_GAP@@</p>
+      </div>
     </div>
-    <p class="hint">O parceiro de crédito mostra a taxa média e o teto de 80% do valor do veículo. Prazo e valores mínimo e máximo ele não publica, e a tela não impõe limite. Taxa e limite definitivos vêm da análise e da avaliação do veículo.</p>
+    <div class="hint" id="cm-nota">@@D_CM_NOTA@@</div>
   </section>
 
+  <p class="kicker det-t">Detalhes</p>
+  <details class="mais">
+    <summary><h2 id="t-raio">Comprometimento de renda</h2></summary>
   <section class="blk" aria-labelledby="t-raio">
     <div class="raio">
-      <div class="hd">
-        <div><div class="kicker">Raio-X da decisão</div><h2 id="t-raio">A parcela do veículo cabe no seu mês?</h2></div>
-      </div>
       <div class="mini-in"><label for="campo-conforto">Quanto de parcela cabe no seu mês?</label><div class="inp"><span class="pre">R$</span><input id="campo-conforto" type="text" inputmode="numeric" autocomplete="off" value="1.500" class="num"><em>/mês</em></div></div>
       <p id="raio-texto">@@D_RAIO@@</p>
       <div class="alts" id="alts"></div>
@@ -215,12 +219,11 @@ HOME_MAIN = """  <section class="hero">
       <div class="hint">Nada aqui aponta o prazo “melhor”: isso depende do que pesa mais para você. O valor de parcela que você digita é só a sua régua, não uma análise de crédito.</div>
     </div>
   </section>
-
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-amort">Amortização antecipada</h2></summary>
   <section class="blk amsec" id="amortizacao" aria-labelledby="t-amort">
-    <div class="kicker">Amortização</div>
-    <h2 id="t-amort">Antecipar parcelas pode economizar milhares de reais</h2>
     <p class="lead amlead">Nos primeiros meses, a maior parte da parcela do veículo vai para juros. Cada valor extra que você paga reduz o saldo sobre o qual os juros são cobrados: a dívida acaba antes e custa menos. Veja o efeito no seu cenário.</p>
-
     <div class="split amwhy">
       <div class="split-t">
         <h3 class="sub"><span class="n" aria-hidden="true">1</span>Os juros vêm primeiro</h3>
@@ -235,7 +238,6 @@ HOME_MAIN = """  <section class="hero">
         <div class="eixo"><span>Mês 1</span><span id="amort-fim">@@D_AMORT_FIM@@</span></div>
       </div>
     </div>
-
     <details class="amort amsim" id="det-amsim">
       <summary>Simular: pagar a mais todo mês ou amortizar de uma vez</summary>
     <div class="panel amx">
@@ -258,22 +260,18 @@ HOME_MAIN = """  <section class="hero">
       <div class="amcards" id="am-cartoes"></div>
       <p class="qtxt" id="am-texto"></p>
     </div>
-
     <div class="panel graf amtempo">
       <h3 class="sub"><span class="n" aria-hidden="true">3</span>O mesmo valor, em momentos diferentes</h3>
       <p class="amsub" id="am-tempo-txt"></p>
       <svg id="am-tempo" viewBox="0 0 640 150" preserveAspectRatio="none" role="img" aria-label="Gráfico: economia de juros conforme o momento da amortização única"></svg>
       <div class="eixo"><span>Logo no início</span><span id="am-tempo-fim">Depois da 47ª parcela</span></div>
     </div>
-
     <div class="amdicas">
       <div class="amd"><h4>Prazo ou parcela?</h4><p>Encurtar o prazo é o que mais corta juros, porque as parcelas do final desaparecem. Baixar a parcela, em troca, alivia o orçamento mensal. Decida pelo que o seu momento pede.</p></div>
       <div class="amd"><h4>Veja o que o contrato diz</h4><p>Antes de adiantar dinheiro, pergunte à instituição como se pede a amortização, se existe valor mínimo ou tarifa e se o abatimento diminui o prazo ou a parcela. O Código de Defesa do Consumidor (art. 52, § 2º) garante a redução proporcional dos juros na liquidação antecipada; veja como o seu contrato trata isso.</p></div>
       <div class="amd"><h4>Compare com outro uso do dinheiro</h4><p>Adiantar parcelas rende, na prática, a taxa da dívida: <b id="am-taxa-aa">@@D_AM_TAXA@@</b> ao ano neste cenário. Compare com o que esse dinheiro faria em outra aplicação, depois dos impostos, e guarde uma reserva de emergência antes de antecipar. Isto não é recomendação de investimento.</p></div>
     </div>
-
     </details>
-
     <details class="amort" id="det-amort">
       <summary>Ver a amortização a cada 6 meses</summary>
       <div class="tw"><table id="tab-amort">
@@ -285,33 +283,27 @@ HOME_MAIN = """  <section class="hero">
       <div class="hint" id="amort-nota">@@D_AMORT_NOTA@@</div>
     </details>
   </section>
-
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-cmp">Taxas e condições do crédito</h2></summary>
   <section class="blk" aria-labelledby="t-cmp">
-    <div class="kicker">Taxas</div>
-    <h2 id="t-cmp">O custo mensal do Auto Equity frente a outros créditos</h2>
     <p class="lead">O veículo em garantia derruba o juro mensal em relação ao crédito sem garantia; veja por quanto.</p>
     <div class="panel">@@COMPARACAO@@</div>
     <div class="note" id="nota-taxa"><b>E se a taxa for maior?</b> <span id="nota-taxa-texto">@@NOTA_TAXA@@</span></div>
   </section>
-
-  <section class="blk" aria-labelledby="t-cmpmod">
-    <div class="kicker">Comparativo</div>
-    <h2 id="t-cmpmod">O mesmo crédito em outras modalidades</h2>
-    <p class="lead" id="cm-lead">@@D_CM_LEAD@@</p>
-    <div class="panel cmpx">
-      <div class="cmleg"><span><s class="cr"></s>O que você recebe</span><span><s class="jr2"></s>Juros pagos até o fim</span></div>
-      <div class="cmrows" id="cm-linhas"></div>
-      <div class="cmgap">
-        <div class="gv num" id="cm-gap-v">@@D_CM_GAPV@@</div>
-        <p id="cm-gap">@@D_CM_GAP@@</p>
-      </div>
+  <section class="band fatos" aria-label="Condições divulgadas por um parceiro de crédito">
+    <div class="fatos-g">
+      <div><b class="num">@@FATO_TAXA@@</b><span>ao mês, taxa média divulgada</span></div>
+      <div><b class="num">@@FATO_LTV@@</b><span>do valor do veículo, no máximo</span></div>
+      <div><b class="num">Fixa</b><span>parcela, sem atualização pelo IPCA</span></div>
+      <div><b class="num">R$ 0</b><span>e sem cadastro para simular</span></div>
     </div>
-    <div class="hint" id="cm-nota">@@D_CM_NOTA@@</div>
+    <p class="hint">O parceiro de crédito mostra a taxa média e o teto de 80% do valor do veículo. Prazo e valores mínimo e máximo ele não publica, e a tela não impõe limite. Taxa e limite definitivos vêm da análise e da avaliação do veículo.</p>
   </section>
-
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-quitar">Troca de dívidas</h2></summary>
   <section class="band" aria-labelledby="t-quitar">
-    <div class="kicker">Dívida cara</div>
-    <h2 id="t-quitar">Tem uma dívida cara? Veja se vale trocar</h2>
     <p class="lead">A mesma dívida, no mesmo prazo do simulador, na taxa média do mercado e no Auto Equity.</p>
     <div class="qgrid">
       <div class="panel quitar">
@@ -338,12 +330,12 @@ HOME_MAIN = """  <section class="hero">
     </div>
     <div class="hint">Conta de comparação: as duas dívidas têm a mesma duração. Cheque especial e rotativo não costumam durar tanto; o ponto é ver quanto o juro pesa por mês. A troca coloca o veículo como garantia: <a href="/garantia-do-veiculo">veja o que muda</a> e <a href="/custos-alem-dos-juros">os custos além dos juros</a>.</div>
   </section>
-
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-gar">Garantia do veículo e documentos</h2></summary>
   <section class="blk" id="garantia" aria-labelledby="t-gar">
     <div class="split gar">
       <div class="split-t">
-        <div class="kicker">Garantia</div>
-        <h2 id="t-gar">Como funciona a garantia do veículo</h2>
         <p class="lead">Saber o que fica registrado no veículo ajuda a escolher uma parcela que não aperte.</p>
         <p class="hint"><a href="/garantia-do-veiculo">Leia o guia completo sobre a garantia</a></p>
       </div>
@@ -354,10 +346,7 @@ HOME_MAIN = """  <section class="hero">
       </div>
     </div>
   </section>
-
   <section class="band" aria-labelledby="t-pede">
-    <div class="kicker">Documentos</div>
-    <h2 id="t-pede">O que o parceiro costuma pedir</h2>
     <p class="lead">Cada instituição tem a sua lista. Em geral, para Auto Equity:</p>
     <div class="steps">
       <div class="st"><span class="sn" aria-hidden="true">01</span><h3>Sobre você</h3><ul><li>Documento e comprovante de residência</li><li>Comprovante de renda ou extratos (inclusive para autônomos)</li><li>Se o veículo não está no seu nome, quem é o dono entra na operação</li></ul></div>
@@ -365,15 +354,15 @@ HOME_MAIN = """  <section class="hero">
       <div class="st"><span class="sn" aria-hidden="true">03</span><h3>Etapas até receber</h3><ul><li>Análise de crédito</li><li>Avaliação do veículo</li><li>Contrato e registro do gravame</li></ul></div>
     </div>
   </section>
+  </details>
 
   <section class="blk" aria-labelledby="t-guias">
-    <h2 id="t-guias">Entenda antes de decidir</h2>
+    <h2 id="t-guias">Guias</h2>
     <div class="cols3">@@CARTOES@@</div>
   </section>
 
   <section class="blk split faqs" aria-labelledby="t-faq">
     <div class="split-t">
-      <div class="kicker">Dúvidas</div>
       <h2 id="t-faq">Perguntas frequentes</h2>
     </div>
     <div class="faq">@@FAQ@@</div>
