@@ -11,6 +11,10 @@ I = calculo.taxa_mensal()
 GAR = conteudo._ref()["garantiaRealAm"] / 100  # média do BCB (garantia real), usada na nota "E se a taxa for maior?"
 
 
+# Os blocos 'Detalhes' da home vêm fechados; os testes abrem todos ao carregar.
+ABRIR_DETALHES = "addEventListener('DOMContentLoaded',()=>document.querySelectorAll('details.mais').forEach(d=>d.open=true))"
+
+
 def num(t):
     d = re.sub(r"[^\d]", "", t or "")
     return int(d) if d else None
@@ -105,6 +109,7 @@ def invariantes(pg, passo, acao):
 def rodar(nav, nome, seed, passos):
     rnd = random.Random(seed)
     ctx = nav.new_context(viewport={"width": 1100, "height": 900})
+    ctx.add_init_script(ABRIR_DETALHES)
     ctx.route("**/*umami*", lambda r: r.abort())
     pg = ctx.new_page()
     erros = []
@@ -159,6 +164,7 @@ def rodar(nav, nome, seed, passos):
 
 def casos_fixos(nav):
     ctx = nav.new_context(viewport={"width": 1100, "height": 900})
+    ctx.add_init_script(ABRIR_DETALHES)
     ctx.route("**/*umami*", lambda r: r.abort())
     pg = ctx.new_page()
     pg.goto("http://127.0.0.1:%d/" % PORTA); pg.wait_for_selector("#alts .alt")
